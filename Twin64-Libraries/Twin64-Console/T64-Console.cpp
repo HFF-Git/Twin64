@@ -110,6 +110,9 @@ T64TrapCode T64Console::executeUnit( ) {
     // ??? should we use all 8 bytes of the data regs ? Then we would need 
     // a kind if size for each reg ...
 
+    // ??? a good character for interruption is Ctrl-] ( 0x1D ). 
+    // This is the ASCII "Group Separator" character.    
+    
     return( NO_TRAP );
 };
 
