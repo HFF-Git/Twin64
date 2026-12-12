@@ -29,7 +29,7 @@
 
 const char SIM_VERSION[ ] = "A.01.00";
 const char SIM_GIT_BRANCH[ ] = "main";
-const int  SIM_PATCH_LEVEL = 180;
+const int  SIM_BUILD_ID = 1;
 
 #if __APPLE__
 const bool SIM_IS_APPLE = true;

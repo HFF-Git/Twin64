@@ -1,6 +1,6 @@
 #-------------------------------------------------------------------------------------------------------------
-# Simple program to update the GIT branch and patch level in the VCPU32 Version.h file. Every time we
-# commit to Git, the patch level is increased. Also. we retrive the current GIt branch and update the
+# Simple program to update the GIT branch and build id in the VCPU32 Version.h file. Every time we
+# commit to Git, the build id is increased. Also. we retrive the current GIt branch and update the
 # GIT branch name. Both data items are displayed when teh simulator starts.
 #
 #-------------------------------------------------------------------------------------------------------------
@@ -17,9 +17,9 @@ def get_git_branch():
     except subprocess.CalledProcessError:
         return None
 
-# Function to increment the PATCH_LEVEL number
-def increment_patch_level(line):
-    match = re.search(r'const\s+int\s+SIM_PATCH_LEVEL\s*=\s*(\d+);', line)
+# Function to increment the BUILD_ID number
+def increment_build_id(line):
+    match = re.search(r'const\s+int\s+SIM_BUILD_ID\s*=\s*(\d+);', line)
     if match:
         current_value = int(match.group(1))
         incremented_value = current_value + 1
@@ -46,7 +46,7 @@ def update_file(file_path):
         
         with open(file_path, 'w') as file:
             for line in lines:
-                line = increment_patch_level(line)
+                line = increment_build_id(line)
                 line = update_git_branch(line, branch_name)
                 file.write(line)
         
@@ -60,7 +60,7 @@ def update_file(file_path):
 # Main function
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        print("Usage: python increment_patch_level.py <file_path>")
+        print("Usage: python increment_build_id.py <file_path>")
     else:
         file_path = sys.argv[1]
         update_file(file_path)

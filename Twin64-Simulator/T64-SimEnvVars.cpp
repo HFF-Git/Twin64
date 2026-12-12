@@ -501,7 +501,7 @@ void SimEnv::setupPredefined( ) {
 
     enterVar( ENV_PROG_VERSION,    SIM_VERSION,       true, false );
     enterVar( ENV_GIT_BRANCH,      SIM_GIT_BRANCH,    true, false );
-    enterVar( ENV_PATCH_LEVEL,     T64Word{SIM_PATCH_LEVEL}, true, false );
+    enterVar( ENV_PATCH_LEVEL,     T64Word{SIM_BUILD_ID}, true, false );
 
     enterVar( ENV_CONFIG_FILE,     "", true, false );
     enterVar( ENV_LOG_FILE,        "", true, false );

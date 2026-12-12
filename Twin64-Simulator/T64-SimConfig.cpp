@@ -117,8 +117,8 @@ void processCmdLineOptions( SimGlobals *glb, int argc, char *argv[ ] ) {
 
             case CL_ARG_VAL_HELP:  {
 
-                printf( "Twin64 Simulator Version %s, PatchLevel %d\n\n", 
-                        SIM_VERSION, SIM_PATCH_LEVEL );
+                printf( "Twin64 Simulator Version: %s, Build Id: %d\n\n", 
+                        SIM_VERSION, SIM_BUILD_ID );
 
                 printf( "Usage: Twin64-Simulator [options]\n\n" );
 
@@ -135,8 +135,8 @@ void processCmdLineOptions( SimGlobals *glb, int argc, char *argv[ ] ) {
 
             case CL_ARG_VAL_VERSION: {
 
-                printf( "Twin64 Simulator Version %s, PatchLevel %d\n\n", 
-                        SIM_VERSION, SIM_PATCH_LEVEL );
+                printf( "Twin64 Simulator Version: %s, Build Id: %d\n\n", 
+                        SIM_VERSION, SIM_BUILD_ID );
                 exit( 0 );
 
             } break;

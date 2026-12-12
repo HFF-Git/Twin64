@@ -1,6 +1,6 @@
 #!/bin/sh
 # -----------------------------------------------------------------------------------
-# Automatically increment PATCH_LEVEL in T64-SimVersion.h when committing.
+# Automatically increment BUILD ID in T64-SimVersion.h when committing.
 #
 # You need to copy this script to the git hooks directory and set it to executable.
 #
@@ -10,7 +10,7 @@
 REPO_ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
 # Path to the Python script
-SCRIPT_PATH="$REPO_ROOT/gitHooks/update-patch-level.py"
+SCRIPT_PATH="$REPO_ROOT/gitHooks/update-build-id.py"
 
 # Directory containing version.h and source files
 SOURCE_DIR="Twin64-Simulator"
@@ -23,20 +23,20 @@ FILES_TO_UPDATE=$(git diff --name-only --diff-filter=AM -- "$SOURCE_DIR")
 STAGED_FILES=$(git diff --cached --name-only --diff-filter=AM -- "$SOURCE_DIR")
 
 if [ -z "$FILES_TO_UPDATE" ] && [ -z "$STAGED_FILES" ]; then
-    echo "No changes detected in $SOURCE_DIR. Skipping patch level update."
+    echo "No changes detected in $SOURCE_DIR. Skipping build id update."
     exit 0
 fi
 
 # Version file path
 VERSION_FILE="$REPO_ROOT/Twin64-Simulator/T64-SimVersion.h"
 
-# Update the patch level using Python
+# Update the build id using Python
 python3 "$SCRIPT_PATH" "$VERSION_FILE"
 
 # Stage the modified version file
 git add "$VERSION_FILE"
 
-echo "PATCH_LEVEL updated in T64-SimVersion.h."
+echo " BUILD_ID updated in T64-SimVersion.h."
 
 # Allow the commit to proceed
 exit 0
