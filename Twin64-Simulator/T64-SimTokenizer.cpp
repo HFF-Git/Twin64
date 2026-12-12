@@ -9,7 +9,7 @@
 //----------------------------------------------------------------------------------------
 //
 // Twin64Sim - A 64-bit CPU Simulator - Command line tokenizer
-// Copyright (C) 2020 - 2026 Helmut Fieres
+// Copyright (C) 2020 - 2027 Helmut Fieres
 //
 // This program is free software: you can redistribute it and/or modify it under 
 // the terms of the GNU General Public License as published by the Free Software 

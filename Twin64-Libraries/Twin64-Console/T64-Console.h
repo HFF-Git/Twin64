@@ -8,7 +8,7 @@
 //----------------------------------------------------------------------------------------
 //
 // T64 - A 64-bit Processor - Processor
-// Copyright (C) 2020 - 2026 Helmut Fieres
+// Copyright (C) 2020 - 2027 Helmut Fieres
 //
 // This program is free software: you can redistribute it and/or modify it under 
 // the terms of the GNU General Public License as published by the Free Software 
