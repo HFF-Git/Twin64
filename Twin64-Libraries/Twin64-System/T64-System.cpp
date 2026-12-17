@@ -716,7 +716,7 @@ void T64System::simRun( int modNum, int steps, bool haltOnTrap ) {
             if ( auto *m =
                     dynamic_cast<T64ThreadModule *>( moduleMap[ i ])) {
 
-                runPending++;
+                runPending ++;
                 m -> execModule( steps, haltOnTrap );
             }
         }

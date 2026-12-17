@@ -27,9 +27,9 @@
 //----------------------------------------------------------------------------------------
 #pragma once
 
-const char SIM_VERSION[ ] = "A.01.00";
-const char SIM_GIT_BRANCH[ ] = "main";
-const int  SIM_BUILD_ID = 1;
+constexpr char SIM_VERSION[ ] = "A.01.00";
+constexpr char SIM_GIT_BRANCH[ ] = "main";
+constexpr int  SIM_BUILD_ID = 1;
 
 #if __APPLE__
 const bool SIM_IS_APPLE = true;

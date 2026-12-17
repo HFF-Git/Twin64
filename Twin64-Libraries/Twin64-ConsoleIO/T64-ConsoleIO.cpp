@@ -203,13 +203,13 @@ void SimConsoleIO::getConsoleSize( size_t *rows, size_t *cols ) {
 }
 
 //----------------------------------------------------------------------------------------
-// "setBlockingMode" will put the terminal into blocking or non-blocking mode.
+// "setNonBlockingMode" will put the terminal into blocking or non-blocking mode.
 // For the command interpreter we will use the blocking mode, i.e. we wait for
 // character input. When the CPU runs, the console IO must be in non-blocking, 
 // and we check for input on each CPU "tick".
 //
 //----------------------------------------------------------------------------------------
-void SimConsoleIO::setBlockingMode( bool enabled ) {
+void SimConsoleIO::setNonBlockingMode( bool enabled ) {
     
     #if __APPLE__
     
@@ -220,8 +220,8 @@ void SimConsoleIO::setBlockingMode( bool enabled ) {
     }
     else {
         
-        if ( enabled )  flags &= ~O_NONBLOCK;
-        else            flags |= O_NONBLOCK;
+        if ( enabled ) flags |= O_NONBLOCK;
+        else           flags &= ~O_NONBLOCK;
         
         if ( fcntl( STDIN_FILENO, F_SETFL, flags ) == -1 ) {
                
@@ -232,6 +232,11 @@ void SimConsoleIO::setBlockingMode( bool enabled ) {
     #endif
     
     blockingMode = enabled;
+}
+
+bool SimConsoleIO::isBlockingMode( ) {
+
+    return( ! blockingMode );
 }
 
 //----------------------------------------------------------------------------------------

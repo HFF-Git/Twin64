@@ -1,0 +1,12 @@
+#!/bin/sh
+
+#----------------------------------------------------------------------------------------
+# Update BUILD_ID in version files of directories containing changed sources.
+#----------------------------------------------------------------------------------------
+REPO_ROOT=”$(git rev-parse –show-toplevel)” || exit 1
+
+cd “$REPO_ROOT” || exit 1
+
+python3 “$REPO_ROOT/gitHooks/update-build-id.py”
+
+exit $?

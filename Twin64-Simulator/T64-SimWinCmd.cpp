@@ -1989,18 +1989,11 @@ void SimCommandsWin::stepCmd( ) {
 // will suspend the breakpoints occurred for the first step and then just enter
 // the RUN mode, running until we hit another breakpoint or a halt. 
 //
-//
-// ??? we need to handle the console window. It should be enabled before we pass 
-// control to the CPU. Make it the current window, saving the previous current 
-// window. Put the console mode into non-blocking and hand over to the CPU. On 
-// return from the CPU steps, enable blocking mode again and restore the current 
-// window.
-//
-// ??? when we are in RUN mode, the keyboard input is simply stored in the console
-// IO driver. Likewise, console is just displayed to he screen. ( not sure if
-// we have a separate console window, or just the command window ). After each
-// instruction, the CPU checks if we are in RUN mode and then executes all 
-// I/O driver code steps.
+// The RUn command also switches the console into non-blocking mode, so that
+// the console driver module can take over. When we are in RUN mode, the 
+// keyboard input is simply stored in the console IO driver. Likewise, console
+// is just displayed to he screen. Upon return from RUN, we switch back to
+// blocking mode.
 //
 //----------------------------------------------------------------------------------------
 void SimCommandsWin::runCmd( ) {
@@ -2008,7 +2001,7 @@ void SimCommandsWin::runCmd( ) {
     tok -> checkEOS( );
 
     bool haltOnTraps = glb -> env -> getEnvVarBool( ENV_HALT_ON_TRAPS );
-    
+
     setCmdWinSysState( T64_SYS_STATE_RUN );
     glb -> winDisplay -> reDraw( );
 
@@ -2017,7 +2010,12 @@ void SimCommandsWin::runCmd( ) {
     glb -> system -> simStep( -1, haltOnTraps );
     glb -> system -> suspendBreakPoint( -1, false );
 
+    glb -> console -> setNonBlockingMode( true );
+
     glb -> system -> simRun( -1, -1, haltOnTraps  );
+
+    glb -> console -> setNonBlockingMode( false );
+
     setCmdWinSysState( glb -> system -> getSystemState( ));
 }
 

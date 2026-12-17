@@ -69,49 +69,54 @@ T64Console::T64Console( T64System           *sys,
 // Destructor. We just do our work, the base classes will do theirs next.
 //
 //----------------------------------------------------------------------------------------
-T64Console:: ~T64Console( ) {
-
-}
+T64Console:: ~T64Console( ) { }
 
 //----------------------------------------------------------------------------------------
 // Implement the module abstract methods for init, reset and execute. The thread 
-// class expect to call a routine that will execute a number of units. For a 
-// processor, the unit is an instruction step. The routine will also return
-// a boolean value which indicates whether the thread required attention. For a
-// processor this is a trap that was raised. The thread will then be placed in 
-// a "HALT" state for examination.
+// class expect to call a routine that will execute a number of units. For the
+// console this is to poll for a character.
+//
+// The execute logic is as follows. First, if there is a character in the output
+// register, we just print it out, and reset the write pending bit in the flags
+// register. 
+//
+// Next, poll for an input character. If there is a character, test it for the 
+// special character Ctrl-] ( 0x1D ). If it is, we return with a trap code. In
+// all other cases, we simply put the character in the input reg and set the 
+// receive flag bit 
 //
 //----------------------------------------------------------------------------------------
 void T64Console::initModule( ) {
-
-    // ??? what to init ...
 
     T64ThreadModule::initModule( );
 }
 
 void T64Console::resetModule( ) {
 
-    // ??? what to reset ...
-
     T64ThreadModule::resetModule( );
 }
 
+
 T64TrapCode T64Console::executeUnit( ) {
 
-    // ??? if transmit reg non-empty -> set write status to busy and write to 
-    // terminal. set the write status to ready.
+    #if 0 
+    if ( writePending ) {
 
-    // ??? set status to ready )( ? ).
-    // ??? do a non-block terminal read.
-    // ??? if there is a normal character store to read buffer, set read data 
-    //     available in status reg. 
-    // ??? else if the character is a special char, we cause a break...
+        put character to console.
+        reset the write pending bit.
+    }
 
-    // ??? should we use all 8 bytes of the data regs ? Then we would need 
-    // a kind if size for each reg ...
+    ch = readChar( )
+    if ( specialChar ) {
 
-    // ??? a good character for interruption is Ctrl-] ( 0x1D ). 
-    // This is the ASCII "Group Separator" character.    
+        return with trap code
+    }
+    else {
+
+        copy ch to input reg
+        set receive flag
+    }
+    #endif
     
     return( NO_TRAP );
 };

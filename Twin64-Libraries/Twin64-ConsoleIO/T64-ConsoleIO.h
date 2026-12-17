@@ -201,7 +201,8 @@ struct SimConsoleIO : SimFormatter {
     ~SimConsoleIO( );
     
     void    initConsoleIO( );
-    void    setBlockingMode( bool enabled );
+    void    setNonBlockingMode( bool enabled );
+    bool    isBlockingMode( );
     bool    isConsole( );
     void    getConsoleSize( size_t *rows, size_t *cols );
     int     readChar( );
